@@ -57,7 +57,7 @@ To use a local MySQL server instead, see [database/README.md](database/README.md
 ## Development Roadmap
 
 - [x] **Phase 0:** Repository foundation, folder structure, `.gitignore`, `.env.example`, Docker Compose
-- [ ] **Phase 1:** MySQL schema migrations & sample seed data
+- [x] **Phase 1:** MySQL schema migrations & sample seed data
 - [ ] **Phase 2:** Backend core & JWT authentication API
 - [ ] **Phase 3:** Frontend shell, CSS design system & Auth UI
 - [ ] **Phase 4:** Courses, modules, lessons & progress tracking
