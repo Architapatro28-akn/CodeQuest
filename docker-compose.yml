@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: codequest-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: codequest_root_dev_password
+      MYSQL_DATABASE: codequest_db
+      MYSQL_USER: codequest_user
+      MYSQL_PASSWORD: codequest_dev_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - codequest_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcodequest_root_dev_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  codequest_mysql_data:
