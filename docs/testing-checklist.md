@@ -25,8 +25,20 @@ Every phase must pass its verification checks before moving forward.
 
 ---
 
+## Phase 2 — Backend Core & JWT Authentication API
+- [x] Express server structured cleanly (`config/`, `middleware/`, `routes/`, `controllers/`, `services/`, `models/`, `utils/`)
+- [x] `server/.env` generated locally and verified ignored by Git
+- [x] `npm run seed:users` verified idempotent (`admin`, `aarav_dev`, `diya_codes` with real `bcryptjs` hashes)
+- [x] Automated API test suite (`npm test`) — **12/12 passing** against live MySQL 8.0:
+  - `GET /api/health` (`200`, `database: connected`) & unknown route (`404`)
+  - `POST /api/auth/register` validation (`400`), creation (`201`, no `password_hash`, privilege escalation blocked), duplicate email/username (`409`)
+  - `POST /api/auth/login` wrong password/unknown email (`401`), valid login (`200` + JWT)
+  - `GET /api/auth/me` missing/tampered token (`401`), valid token (`200`)
+- [x] API documented in `docs/api-reference.md`
+
+---
+
 ## Upcoming Phases
-- **Phase 2:** Backend health & auth API tests
 - **Phase 3:** Frontend build, auth flow & responsive layout checks
 - **Phase 4:** Course enrollment & idempotent lesson completion tests
 - **Phase 5:** Challenge submission & sandbox safety checks
