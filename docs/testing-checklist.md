@@ -38,8 +38,21 @@ Every phase must pass its verification checks before moving forward.
 
 ---
 
+## Phase 3 — Frontend Shell, CSS Design System & Auth UI
+- [x] React 18 + Vite + React Router + Lucide scaffolded in `client/`
+- [x] Vanilla CSS design tokens (`variables.css`, `reset.css`, `global.css`, `responsive.css`) with Light/Dark theme persistence
+- [x] `AuthContext`, `ThemeContext`, `ToastContext`, `ProtectedRoute`, `GuestOnlyRoute`, and shared `/api` client wrapper
+- [x] `client/.env.example` uses `VITE_API_BASE_URL=/api` (same-origin Vite proxy -> Express `:5000`) and `public/favicon.svg` eliminates 404
+- [x] Production build (`npm run build`) succeeded cleanly (`16.07 kB` CSS / `202.27 kB` JS, `3.13s`)
+- [x] Browser UI verification passed for:
+  - Desktop (`1280×800`) home page, interactive `quest.js` Run/Reset preview, Light/Dark mode toggle
+  - Tablet (`768×1024`) & Mobile (`390×844`) responsive layout with zero horizontal overflow + mobile drawer
+  - Unauthenticated `/dashboard` redirect to `/login`
+- [x] End-to-end Vite proxy auth flow verified via `curl` (`POST /api/auth/login` `200`/`401` + `GET /api/auth/me` returning `Aarav Sharma`, `420 XP`, `Lv 3`, `4d streak`). Note: the sandboxed browser verifier hit an environment-side `403` on auth `POST` inside its preview proxy, so re-confirm the login click directly when running locally.
+
+---
+
 ## Upcoming Phases
-- **Phase 3:** Frontend build, auth flow & responsive layout checks
 - **Phase 4:** Course enrollment & idempotent lesson completion tests
 - **Phase 5:** Challenge submission & sandbox safety checks
 - **Phase 6:** XP ledger, streak & badge unlock verification
