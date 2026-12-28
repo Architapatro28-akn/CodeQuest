@@ -716,3 +716,44 @@ h3 { font-size: var(--text-xl); }
   align-items: center;
   gap: var(--space-4);
 }
+/* CodeQuest Teacher Avatar */
+
+.hero-art {
+  display: flex;
+    justify-content: center;
+      align-items: center;
+        position: relative;
+          width: 100%;
+          }
+
+          .teacher-avatar {
+            width: 100%;
+              max-width: 440px;
+                height: auto;
+                  object-fit: contain;
+                    display: block;
+                      animation: teacherFloat 3s ease-in-out infinite;
+                        filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2));
+                        }
+
+                        @keyframes teacherFloat {
+                          0%, 100% {
+                              transform: translateY(0);
+                                }
+
+                                  50% {
+                                      transform: translateY(-18px);
+                                        }
+                                        }
+
+                                        @media (max-width: 768px) {
+                                          .teacher-avatar {
+                                              max-width: 300px;
+                                                }
+                                                }
+
+                                                @media (prefers-reduced-motion: reduce) {
+                                                  .teacher-avatar {
+                                                      animation: none;
+                                                        }
+                                                        }

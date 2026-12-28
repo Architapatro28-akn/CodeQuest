@@ -10,7 +10,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-
+import teacher from '../assets/teacher.png';
 const STARTER_TRACKS = [
   {
     slug: 'html-css-foundations',
@@ -100,6 +100,13 @@ export function HomePage() {
               <span><strong>6</strong> coding challenges</span>
             </div>
           </div>
+          <div className="hero-art">
+              <img
+                  src={teacher}
+                      alt="CodeQuest teacher"
+                          className="teacher-avatar"
+                            />
+                            </div>
 
           <div className="code-window" aria-label="Interactive code example preview">
             <div className="code-window-bar">
