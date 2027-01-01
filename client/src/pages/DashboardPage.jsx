@@ -9,15 +9,17 @@ import { getLevelProgress } from '../utils/xp.js';
 const UPCOMING_MODULES = [
   {
     icon: Code2,
-    phase: 'Phase 5',
+    phase: 'Live now',
     title: 'Challenges & Live Playground',
     description: 'Solve JavaScript challenges and test HTML/CSS/JS inside a safe browser sandbox.',
+    to: '/challenges',
   },
   {
     icon: Award,
     phase: 'Phase 6',
     title: 'Badges & Leaderboard',
     description: 'Track unlocked achievements, XP history, and weekly rankings with classmates.',
+    to: null,
   },
 ];
 
@@ -198,9 +200,9 @@ export function DashboardPage() {
         <div className="card-grid card-grid-2">
           {UPCOMING_MODULES.map((item) => {
             const Icon = item.icon;
-            return (
-              <article key={item.title} className="card">
-                <span className="tag tag-neutral">{item.phase}</span>
+            const body = (
+              <>
+                <span className={item.to ? 'tag tag-success' : 'tag tag-neutral'}>{item.phase}</span>
                 <h3 style={{ marginTop: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.05rem' }}>
                   <Icon size={18} color="var(--color-primary)" />
                   {item.title}
@@ -208,6 +210,15 @@ export function DashboardPage() {
                 <p className="text-secondary" style={{ marginTop: '0.5rem', fontSize: 'var(--text-sm)' }}>
                   {item.description}
                 </p>
+              </>
+            );
+            return item.to ? (
+              <Link key={item.title} to={item.to} className="card card-interactive">
+                {body}
+              </Link>
+            ) : (
+              <article key={item.title} className="card">
+                {body}
               </article>
             );
           })}

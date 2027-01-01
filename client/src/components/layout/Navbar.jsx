@@ -41,14 +41,17 @@ export function Navbar() {
           <NavLink to="/courses" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             Courses
           </NavLink>
+          <NavLink to="/challenges" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            Challenges
+          </NavLink>
+          <NavLink to="/playground" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            Playground
+          </NavLink>
           {isAuthenticated && (
             <NavLink to="/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
               Dashboard
             </NavLink>
           )}
-          <a href="/#how-it-works" className="nav-link">
-            How it works
-          </a>
         </nav>
 
         <div className="nav-actions">
@@ -115,14 +118,17 @@ export function Navbar() {
           <NavLink to="/courses" className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
             Courses
           </NavLink>
+          <NavLink to="/challenges" className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
+            Challenges
+          </NavLink>
+          <NavLink to="/playground" className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
+            Playground
+          </NavLink>
           {isAuthenticated && (
             <NavLink to="/dashboard" className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
               Dashboard
             </NavLink>
           )}
-          <a href="/#how-it-works" className="mobile-drawer-link" onClick={() => setMenuOpen(false)}>
-            How it works
-          </a>
 
           <div className="mobile-drawer-actions">
             {isAuthenticated ? (

@@ -80,5 +80,20 @@ Runs a MySQL transaction (`FOR UPDATE`) to mark the lesson complete, award `xpRe
 
 ---
 
+## Challenges & Submissions (Phase 5)
+
+### `GET /api/challenges`
+Lists published coding challenges with optional filters (`?search=&difficulty=&language=&status=solved|unsolved`). Uses `optionalAuth` to attach `isSolved` and `attemptsCount`.
+
+### `GET /api/challenges/:idOrSlug`
+Returns prompt, `starterCode`, visible `testCases`, `hint`, `isSolved`, and up to 10 recent submissions for the authenticated user.
+
+### `POST /api/challenges/:id/submit`
+Validates `submittedCode` and `testsPassed` against the challenge's `test_cases` length, records the attempt in `challenge_submissions`, and uses a MySQL transaction (`FOR UPDATE`) to award XP and update the daily streak **only on the first passing submission**.
+- **Auth:** `Authorization: Bearer <token>`
+- **Body:** `{ "submittedCode": "function solve(a, b) { return a + b; }", "testsPassed": 3 }`
+
+---
+
 ## Demo Accounts (Local Dev Only)
 Run `npm run seed:users` inside `server/` to create idempotent local demo accounts (`admin@codequest.dev`, `aarav@codequest.dev`, `diya@codequest.dev`). Default local password: `DEMO_USER_PASSWORD` env var (or `CodeQuest@2026` in dev).

@@ -18,7 +18,8 @@ export function Footer() {
         <nav className="footer-links" aria-label="Footer navigation">
           <Link to="/">Home</Link>
           <Link to="/courses">Courses</Link>
-          <Link to="/register">Create account</Link>
+          <Link to="/challenges">Challenges</Link>
+          <Link to="/playground">Playground</Link>
           <Link to="/login">Sign in</Link>
         </nav>
       </div>
