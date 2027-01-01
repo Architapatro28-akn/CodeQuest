@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { testDbConnection } from '../config/db.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import authRoutes from './authRoutes.js';
+import courseRoutes from './courseRoutes.js';
+import lessonRoutes from './lessonRoutes.js';
 
 const router = Router();
 
@@ -22,5 +24,7 @@ router.get(
 );
 
 router.use('/auth', authRoutes);
+router.use('/courses', courseRoutes);
+router.use('/lessons', lessonRoutes);
 
 export default router;

@@ -1,14 +1,12 @@
-import { Award, BookOpen, Code2, Flame, Shield, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Award, BookOpen, CheckCircle2, Code2, Flame, Shield, Zap } from 'lucide-react';
+import { Loader } from '../components/common/Loader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { courseService } from '../services/courseService.js';
 import { getLevelProgress } from '../utils/xp.js';
 
 const UPCOMING_MODULES = [
-  {
-    icon: BookOpen,
-    phase: 'Phase 4',
-    title: 'Courses & Lesson Reader',
-    description: 'Enroll in tracks, read interactive Markdown lessons, and earn XP on completion.',
-  },
   {
     icon: Code2,
     phase: 'Phase 5',
@@ -27,6 +25,27 @@ export function DashboardPage() {
   const { user } = useAuth();
   const xpInfo = getLevelProgress(user.totalXp);
 
+  const [enrolledCourses, setEnrolledCourses] = useState([]);
+  const [loadingCourses, setLoadingCourses] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    courseService
+      .getEnrolledCourses()
+      .then((res) => {
+        if (active) setEnrolledCourses(res.data.courses);
+      })
+      .catch(() => {
+        if (active) setEnrolledCourses([]);
+      })
+      .finally(() => {
+        if (active) setLoadingCourses(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="dashboard-page">
       <div className="container">
@@ -37,10 +56,16 @@ export function DashboardPage() {
               Signed in as <span className="mono">@{user.username}</span> ({user.email})
             </p>
           </div>
-          <span className={user.role === 'admin' ? 'tag tag-accent' : 'tag tag-primary'}>
-            <Shield size={13} />
-            {user.role === 'admin' ? 'Admin account' : 'Student learner'}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <span className={user.role === 'admin' ? 'tag tag-accent' : 'tag tag-primary'}>
+              <Shield size={13} />
+              {user.role === 'admin' ? 'Admin account' : 'Student learner'}
+            </span>
+            <Link to="/courses" className="btn btn-primary" id="dashboard-browse-courses-btn">
+              <BookOpen size={16} />
+              Browse courses
+            </Link>
+          </div>
         </div>
 
         <div className="stats-grid">
@@ -113,13 +138,64 @@ export function DashboardPage() {
         </div>
 
         <div className="section-header" style={{ marginBottom: 'var(--space-5)' }}>
-          <h2 style={{ fontSize: 'var(--text-xl)' }}>Next modules arriving in your workspace</h2>
+          <h2 style={{ fontSize: 'var(--text-xl)' }}>Your enrolled courses</h2>
           <p className="text-secondary" style={{ fontSize: 'var(--text-sm)' }}>
-            Authentication and live profile loading from MySQL are active. Here is what plugs in next.
+            Pick up right where you left off. Completing lessons updates your XP and streak automatically.
           </p>
         </div>
 
-        <div className="card-grid card-grid-3">
+        {loadingCourses ? (
+          <Loader label="Loading your courses..." />
+        ) : enrolledCourses.length === 0 ? (
+          <div className="card empty-state" style={{ marginBottom: 'var(--space-10)' }}>
+            <h3>No courses started yet</h3>
+            <p className="text-secondary">
+              Explore our beginner-friendly tracks and enroll in your first course for free.
+            </p>
+            <Link to="/courses" className="btn btn-primary">
+              Explore courses <ArrowRight size={16} />
+            </Link>
+          </div>
+        ) : (
+          <div className="card-grid card-grid-2" style={{ marginBottom: 'var(--space-10)' }}>
+            {enrolledCourses.map((course) => (
+              <Link
+                key={course.id}
+                to={`/courses/${course.slug}`}
+                className="card card-interactive course-card"
+              >
+                <div className="course-card-top">
+                  <span className="tag tag-neutral">{course.topic}</span>
+                  {course.progressPercent === 100 && (
+                    <span className="tag tag-success">
+                      <CheckCircle2 size={12} /> Completed
+                    </span>
+                  )}
+                </div>
+                <h3 className="course-card-title">{course.title}</h3>
+                <div className="course-card-progress">
+                  <div className="course-card-progress-label">
+                    <span>{course.completedLessons} of {course.lessonCount} lessons</span>
+                    <strong>{course.progressPercent}%</strong>
+                  </div>
+                  <div className="progress-track" style={{ marginTop: '0.35rem', height: '8px' }}>
+                    <div className="progress-fill" style={{ width: `${course.progressPercent}%` }} />
+                  </div>
+                </div>
+                <div className="course-card-cta">
+                  <span>{course.progressPercent === 100 ? 'Review course' : 'Continue course'}</span>
+                  <ArrowRight size={15} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        <div className="section-header" style={{ marginBottom: 'var(--space-5)' }}>
+          <h2 style={{ fontSize: 'var(--text-xl)' }}>Coming up next</h2>
+        </div>
+
+        <div className="card-grid card-grid-2">
           {UPCOMING_MODULES.map((item) => {
             const Icon = item.icon;
             return (

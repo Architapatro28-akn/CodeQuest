@@ -54,5 +54,31 @@ Returns the authenticated learner's public profile (never exposes `password_hash
 
 ---
 
+## Courses & Lessons (Phase 4)
+
+### `GET /api/courses`
+Lists published courses with optional filters (`?search=&topic=&difficulty=`). Returns distinct `topics`. Uses `optionalAuth` so logged-in users also receive `isEnrolled`, `completedLessons`, and `progressPercent`.
+
+### `GET /api/courses/enrolled`
+Lists courses the authenticated learner has enrolled in with completion percentages.
+- **Auth:** `Authorization: Bearer <token>`
+
+### `GET /api/courses/:slug`
+Returns course details plus ordered `modules` and `lessons`. Uses `optionalAuth` to include per-lesson `isCompleted` and `nextLessonId`.
+
+### `POST /api/courses/:id/enroll`
+Idempotently enrolls the authenticated learner (`201` first time, `200` if already enrolled).
+- **Auth:** `Authorization: Bearer <token>`
+
+### `GET /api/lessons/:id`
+Returns full lesson Markdown content, `starterCode`, `outline`, `prevLesson`, and `nextLesson`.
+- **Auth:** `Authorization: Bearer <token>`
+
+### `POST /api/lessons/:id/complete`
+Runs a MySQL transaction (`FOR UPDATE`) to mark the lesson complete, award `xpReward` **once** (never double XP), log to `xp_transactions`, update daily streak, and mark `enrollments.completed_at` when all course lessons are finished.
+- **Auth:** `Authorization: Bearer <token>`
+
+---
+
 ## Demo Accounts (Local Dev Only)
 Run `npm run seed:users` inside `server/` to create idempotent local demo accounts (`admin@codequest.dev`, `aarav@codequest.dev`, `diya@codequest.dev`). Default local password: `DEMO_USER_PASSWORD` env var (or `CodeQuest@2026` in dev).
