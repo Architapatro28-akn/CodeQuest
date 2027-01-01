@@ -38,14 +38,14 @@ export function Navbar() {
           <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             Home
           </NavLink>
+          <NavLink to="/courses" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            Courses
+          </NavLink>
           {isAuthenticated && (
             <NavLink to="/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
               Dashboard
             </NavLink>
           )}
-          <a href="/#tracks" className="nav-link">
-            Tracks
-          </a>
           <a href="/#how-it-works" className="nav-link">
             How it works
           </a>
@@ -112,14 +112,14 @@ export function Navbar() {
           <NavLink to="/" end className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
             Home
           </NavLink>
+          <NavLink to="/courses" className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
+            Courses
+          </NavLink>
           {isAuthenticated && (
             <NavLink to="/dashboard" className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}>
               Dashboard
             </NavLink>
           )}
-          <a href="/#tracks" className="mobile-drawer-link" onClick={() => setMenuOpen(false)}>
-            Tracks
-          </a>
           <a href="/#how-it-works" className="mobile-drawer-link" onClick={() => setMenuOpen(false)}>
             How it works
           </a>

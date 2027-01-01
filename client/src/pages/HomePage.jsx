@@ -89,9 +89,9 @@ export function HomePage() {
                 {isAuthenticated ? 'Go to dashboard' : 'Start learning free'}
                 <ArrowRight size={18} />
               </Link>
-              <a href="#tracks" id="hero-secondary-cta" className="btn btn-secondary btn-lg">
+              <Link to="/courses" id="hero-secondary-cta" className="btn btn-secondary btn-lg">
                 Explore tracks
-              </a>
+              </Link>
             </div>
 
             <div className="hero-metrics">
@@ -205,25 +205,30 @@ export function HomePage() {
           <div className="section-header">
             <h2>Starter learning tracks</h2>
             <p className="text-secondary">
-              Seeded directly in the CodeQuest MySQL database and ready to unlock in the next phase.
+              Loaded directly from the CodeQuest MySQL database. Pick a track to inspect its syllabus.
             </p>
           </div>
 
           <div className="card-grid card-grid-4">
             {STARTER_TRACKS.map((track) => (
-              <article key={track.slug} className="card card-interactive">
-                <span className={track.difficulty === 'Beginner' ? 'tag tag-primary' : 'tag tag-accent'}>
+              <Link
+                key={track.slug}
+                to={`/courses/${track.slug}`}
+                className="card card-interactive"
+                style={{ display: 'flex', flexDirection: 'column' }}
+              >
+                <span className={track.difficulty === 'Beginner' ? 'tag tag-primary' : 'tag tag-accent'} style={{ alignSelf: 'flex-start' }}>
                   {track.difficulty}
                 </span>
                 <h3 style={{ marginTop: '0.9rem', fontSize: '1.1rem' }}>{track.title}</h3>
-                <p className="text-secondary" style={{ marginTop: '0.5rem', fontSize: 'var(--text-sm)' }}>
+                <p className="text-secondary" style={{ marginTop: '0.5rem', fontSize: 'var(--text-sm)', flex: 1 }}>
                   {track.summary}
                 </p>
                 <div className="track-meta">
                   <span>{track.topic}</span>
                   <span>{track.hours}</span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

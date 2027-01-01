@@ -52,8 +52,22 @@ Every phase must pass its verification checks before moving forward.
 
 ---
 
+## Phase 4 — Courses, Modules, Lessons & Progress Tracking
+- [x] Backend Courses/Lessons/Progress API (`optionalAuth`, `courseModel.js`, `lessonModel.js`, transactional `progressService.js`, controllers, routes)
+- [x] Automated test suite (`npm test`) — **22/22 passing** (12 auth + 10 courses/progress):
+  - Catalog listing (4 courses, distinct topics), search & difficulty filters, syllabus details, `404` unknown slug
+  - Auth guard (`401`) and idempotent enrollment (`201` then `200`)
+  - Enrolled courses list, lesson outline & prev/next navigation
+  - **Transactional idempotency:** completing the same lesson twice awards XP **only once** (`xp_transactions` count = 1)
+  - Full course completion marks course `100%`, `220 XP`, `Lv 2`, streak `1d`
+- [x] React UI: `CoursesPage`, `CourseDetailPage`, `LessonPage`, `CourseCard`, XSS-safe `MarkdownViewer`, Dashboard enrolled courses, Navbar/Footer/HomePage links (preserving custom `teacher.png` hero avatar)
+- [x] Production build (`npm run build`) succeeded cleanly (`24.18 kB` CSS / `224.31 kB` JS)
+- [x] Browser check verified desktop/mobile (`390×844`) zero overflow on `/courses/html-css-foundations` and caught/fixed `.hero-grid .code-window` symmetry on desktop
+- [x] Vite proxy `curl` verified `/api/courses`, `?difficulty=intermediate`, and `/api/courses/html-css-foundations`
+
+---
+
 ## Upcoming Phases
-- **Phase 4:** Course enrollment & idempotent lesson completion tests
 - **Phase 5:** Challenge submission & sandbox safety checks
 - **Phase 6:** XP ledger, streak & badge unlock verification
 - **Phase 7:** Admin RBAC (`403` for students) & AI Tutor mock/adapter tests

@@ -17,7 +17,7 @@ export function Footer() {
 
         <nav className="footer-links" aria-label="Footer navigation">
           <Link to="/">Home</Link>
-          <a href="/#tracks">Courses</a>
+          <Link to="/courses">Courses</Link>
           <Link to="/register">Create account</Link>
           <Link to="/login">Sign in</Link>
         </nav>
