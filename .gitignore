@@ -17,6 +17,8 @@ client/.env
 dist/
 build/
 client/dist/
+.vite/
+client/.vite/
 coverage/
 
 # Logs
