@@ -1282,3 +1282,398 @@ h3 { font-size: var(--text-xl); }
     justify-self: center;
   }
 }
+
+
+/* ============================================================================
+   Phase 5 — Coding Challenges, Web Worker Results & Live Playground Styles
+   ============================================================================ */
+
+.tag-danger {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.workspace-container {
+  max-width: 1320px;
+}
+
+.workspace-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.workspace-grid,
+.playground-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.workspace-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.workspace-right,
+.playground-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.workspace-cases h3,
+.submission-history h3 {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-3);
+}
+
+.workspace-cases ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.workspace-cases li {
+  font-size: var(--text-xs);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.hint-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.hint-box {
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-soft);
+  border: 1px solid hsla(34, 92%, 44%, 0.25);
+  font-size: var(--text-sm);
+}
+
+.submission-history ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.submission-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-muted);
+  font-size: var(--text-xs);
+}
+
+/* Code Editor */
+.editor-card {
+  background-color: var(--bg-code);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid hsla(215, 25%, 30%, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background-color: hsla(215, 30%, 18%, 0.8);
+  border-bottom: 1px solid hsla(215, 20%, 35%, 0.3);
+}
+
+.editor-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.btn-editor-run,
+.btn-editor-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-editor-run {
+  background-color: hsla(215, 20%, 40%, 0.45);
+  color: hsl(210, 28%, 94%);
+}
+
+.btn-editor-run:hover:not(:disabled) {
+  background-color: hsla(215, 20%, 50%, 0.55);
+}
+
+.btn-editor-submit {
+  background-color: hsl(170, 62%, 38%);
+  color: #ffffff;
+}
+
+.btn-editor-submit:hover:not(:disabled) {
+  background-color: hsl(170, 65%, 44%);
+}
+
+.btn-editor-run:disabled,
+.btn-editor-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.editor-shell {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  background-color: var(--bg-code);
+  color: hsl(210, 28%, 92%);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.editor-gutter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: var(--space-4) var(--space-2);
+  background-color: hsla(215, 30%, 9%, 0.6);
+  color: hsl(215, 14%, 48%);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  user-select: none;
+  overflow: hidden;
+  border-right: 1px solid hsla(215, 20%, 35%, 0.25);
+}
+
+.editor-gutter span {
+  height: 1.4rem;
+  line-height: 1.4rem;
+}
+
+.editor-textarea {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  padding: var(--space-4);
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: hsl(210, 28%, 92%);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.4rem;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+/* Test Results Panel */
+.results-panel {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.results-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.results-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.test-case-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.test-case-item {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.test-case-item.passed {
+  border-left: 3px solid var(--color-success);
+}
+
+.test-case-item.failed {
+  border-left: 3px solid var(--color-danger);
+}
+
+.test-case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.test-case-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.test-case-details {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.console-output-box {
+  background-color: var(--bg-code);
+  color: hsl(168, 65%, 72%);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.console-title {
+  color: hsl(215, 16%, 68%);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border-radius: 4px;
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-strong);
+}
+
+/* Playground */
+.playground-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.playground-tab {
+  border: none;
+  background: transparent;
+  color: hsl(215, 16%, 68%);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.playground-tab:hover {
+  color: #ffffff;
+  background: hsla(215, 20%, 40%, 0.35);
+}
+
+.playground-tab.active {
+  color: #ffffff;
+  background: hsla(170, 62%, 44%, 0.25);
+}
+
+.preview-card,
+.playground-console {
+  padding: 0;
+  overflow: hidden;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-muted);
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 310px;
+  border: none;
+  display: block;
+  background: #ffffff;
+}
+
+.playground-console-body {
+  padding: var(--space-3) var(--space-4);
+  min-height: 92px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: var(--text-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.console-line.console-error {
+  color: var(--color-danger);
+}
+
+.console-line.console-warn {
+  color: var(--color-warning);
+}
+
+@media (min-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  .playground-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}

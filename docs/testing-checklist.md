@@ -67,8 +67,21 @@ Every phase must pass its verification checks before moving forward.
 
 ---
 
+## Phase 5 — Interactive Coding Challenges & In-Browser Playground
+- [x] Backend Challenges API (`challengeModel.js`, transactional `challengeService.js`, controller, routes mounted at `/api/challenges`)
+- [x] Automated test suite (`npm test`) — **31/31 passing** (12 auth + 10 courses + 9 challenges):
+  - List all 6 challenges, filter by difficulty/search, fetch by slug, `404` unknown
+  - Auth guard (`401`) and bounds check rejecting `testsPassed > testsTotal` (`400`)
+  - Failed attempt logs `status='failed'` with `0` XP
+  - First pass awards XP (`+100`, `Lv 2`, streak `1d`); repeat pass saves history with `0` duplicate XP (`xp_transactions` count = `1`)
+- [x] Isolated Blob Web Worker JavaScript sandbox (`client/src/utils/jsSandbox.js`) with 2s timeout against infinite loops and `console.log` capture — verified pass, fail, and missing `solve()` cases directly
+- [x] React UI: `CodeEditor.jsx`, `TestResultsPanel.jsx`, `ChallengesPage.jsx`, split-pane `ChallengeWorkspacePage.jsx`, and sandboxed-iframe `PlaygroundPage.jsx` (3 starter presets + live console)
+- [x] Production build (`npm run build`) succeeded cleanly (`30.45 kB` CSS / `250.93 kB` JS, `3.99s`)
+- [x] Vite proxy `curl` verified `/api/challenges`, `/api/challenges/fizzbuzz-sequence`, `/challenges`, and `/playground`
+
+---
+
 ## Upcoming Phases
-- **Phase 5:** Challenge submission & sandbox safety checks
 - **Phase 6:** XP ledger, streak & badge unlock verification
 - **Phase 7:** Admin RBAC (`403` for students) & AI Tutor mock/adapter tests
 - **Phase 8:** Full-stack QA, accessibility audit & viva demo walkthrough

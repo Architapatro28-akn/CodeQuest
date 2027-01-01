@@ -61,7 +61,7 @@ To use a local MySQL server instead, see [database/README.md](database/README.md
 - [x] **Phase 2:** Backend core & JWT authentication API
 - [x] **Phase 3:** Frontend shell, CSS design system & Auth UI
 - [x] **Phase 4:** Courses, modules, lessons & progress tracking
-- [ ] **Phase 5:** Interactive coding challenges & in-browser playground
+- [x] **Phase 5:** Interactive coding challenges & in-browser playground
 - [ ] **Phase 6:** Gamification (XP ledger, streaks, badges, leaderboard) & dashboard
 - [ ] **Phase 7:** Admin panel & pluggable AI Tutor service
 - [ ] **Phase 8:** Responsive QA, automated test suite, docs & viva demo prep
